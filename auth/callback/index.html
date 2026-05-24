@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>リピメモでログイン</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: #F8FAFC;
+        color: #111827;
+      }
+      main {
+        max-width: 560px;
+        margin: 0 auto;
+        padding: 56px 20px;
+      }
+      h1 {
+        margin: 0 0 12px;
+        font-size: 28px;
+        line-height: 1.25;
+      }
+      p {
+        color: #334155;
+        font-size: 16px;
+        line-height: 1.8;
+      }
+      a {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 14px 18px;
+        border-radius: 8px;
+        background: #0F766E;
+        color: #FFFFFF;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      .error {
+        display: none;
+        margin-top: 20px;
+        padding: 14px 16px;
+        border: 1px solid #DC2626;
+        border-radius: 8px;
+        background: #FEE2E2;
+        color: #991B1B;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>リピメモでログインを続けます</h1>
+      <p>アプリが自動で開かない場合は、下のボタンをタップしてください。</p>
+      <p>Continue signing in with RepeatMemo. If the app does not open automatically, tap the button below.</p>
+      <div id="error" class="error"></div>
+      <a id="open-app" href="#">アプリでログインを続ける</a>
+    </main>
+    <script>
+      const params = new URLSearchParams(window.location.search);
+      const deepLink = `repeatmemo://auth/callback${window.location.search}`;
+      const openApp = document.getElementById("open-app");
+      const errorBox = document.getElementById("error");
+
+      openApp.setAttribute("href", deepLink);
+
+      const error = params.get("error");
+      const errorDescription = params.get("error_description");
+      if (error || errorDescription) {
+        errorBox.textContent = errorDescription || error || "ログインリンクを確認できませんでした。";
+        errorBox.style.display = "block";
+      } else {
+        setTimeout(() => {
+          window.location.href = deepLink;
+        }, 300);
+      }
+    </script>
+  </body>
+</html>
